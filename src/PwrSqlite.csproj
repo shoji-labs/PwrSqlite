@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- net8.0 is the floor PowerShell 7.4 runs on; the assembly still loads on
+         the net9/net10 runtimes that newer PowerShell builds use. -->
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>PwrSqlite</AssemblyName>
+    <RootNamespace>PwrSqlite</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <!-- Emit a .deps.json and copy every dependency to the output so that, when
+         PowerShell loads this DLL into its per-module AssemblyLoadContext, the
+         ALC resolves Microsoft.Data.Sqlite AND the correct runtimes/<rid>/native
+         e_sqlite3 for the current OS. This is what makes the module work on
+         Windows, Linux and macOS with no system SQLite install. -->
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Reference-only: System.Management.Automation is supplied by the host. -->
+    <PackageReference Include="PowerShellStandard.Library" Version="5.1.1" PrivateAssets="all" />
+    <!-- Brings SQLitePCLRaw.bundle_e_sqlite3, i.e. the native engine for every
+         RID, so there is no Windows-specific dependency. -->
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.10" />
+    <!-- Referenced so SqliteNativeLoader can name the assembly that declares the
+         [DllImport("e_sqlite3")] and attach a native resolver to it. Version is
+         pinned to the one Microsoft.Data.Sqlite 8.0.10 resolves. -->
+    <PackageReference Include="SQLitePCLRaw.provider.e_sqlite3" Version="2.1.10" />
+  </ItemGroup>
+
+</Project>

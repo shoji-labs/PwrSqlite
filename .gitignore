@@ -1,0 +1,6 @@
+# Built binaries + published dependencies, produced by build.ps1 on import.
+/lib/
+
+# Build intermediates
+src/bin/
+src/obj/
