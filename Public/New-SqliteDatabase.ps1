@@ -15,8 +15,11 @@ function New-SqliteDatabase {
         Overwrite an existing file at Path.
     .EXAMPLE
         New-SqliteDatabase ./library.db -InitialSql 'CREATE TABLE Movies (id INTEGER PRIMARY KEY, title TEXT);'
+
+    .LINK
+        https://shoji-labs.github.io/docs/pwrsqlite/new-sqlitedatabase
     #>
-    [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'Medium')]
+    [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'Medium', HelpUri = 'https://shoji-labs.github.io/docs/pwrsqlite/new-sqlitedatabase')]
     [OutputType([System.IO.FileInfo])]
     param(
         [Parameter(Mandatory, Position = 0)]

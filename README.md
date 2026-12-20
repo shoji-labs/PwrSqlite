@@ -4,6 +4,8 @@ A cross-platform PowerShell **provider** that exposes a SQLite database file as 
 navigable PSDrive. Browse tables, views and indexes with `Get-ChildItem`; read and
 mutate rows with `Get-Item` / `New-Item` / `Set-Item` / `Remove-Item`.
 
+**Documentation:** [shoji-labs.github.io/docs/pwrsqlite](https://shoji-labs.github.io/docs/pwrsqlite/). `Get-Help <command> -Online` opens a command's page.
+
 SQLite is the embedded local database used by Plex, Jellyfin, Emby and Kodi's
 default library - a single file, no server. PwrSqlite is backed by
 [`Microsoft.Data.Sqlite`](https://learn.microsoft.com/dotnet/standard/data/sqlite/)

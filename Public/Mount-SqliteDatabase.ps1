@@ -15,8 +15,11 @@ function Mount-SqliteDatabase {
     .EXAMPLE
         Mount-SqliteDatabase ./library.db -Name lib
         Get-ChildItem lib:\Tables
+
+    .LINK
+        https://shoji-labs.github.io/docs/pwrsqlite/mount-sqlitedatabase
     #>
-    [CmdletBinding()]
+    [CmdletBinding(HelpUri = 'https://shoji-labs.github.io/docs/pwrsqlite/mount-sqlitedatabase')]
     [OutputType([System.Management.Automation.PSDriveInfo])]
     param(
         [Parameter(Mandatory, Position = 0)]
