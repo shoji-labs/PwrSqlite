@@ -17,8 +17,11 @@ function Test-SqliteDatabase {
     .EXAMPLE
         # List only the real SQLite files in a folder.
         Get-ChildItem | Where-Object { $_ | Test-SqliteDatabase }
+
+    .LINK
+        https://shoji-labs.github.io/docs/pwrsqlite/test-sqlitedatabase
     #>
-    [CmdletBinding()]
+    [CmdletBinding(HelpUri = 'https://shoji-labs.github.io/docs/pwrsqlite/test-sqlitedatabase')]
     [OutputType([bool])]
     param(
         [Parameter(Mandatory, Position = 0, ValueFromPipeline, ValueFromPipelineByPropertyName)]
